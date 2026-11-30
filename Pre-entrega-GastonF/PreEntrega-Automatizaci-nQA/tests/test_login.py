@@ -14,3 +14,4 @@ def test_login(driver,data):
     if data["tipo_usuario"] == "user_ok":
         assert "/inventory.html" in driver.current_url
     elif data["tipo_usuario"] == "user_error":
+        assert login_page.get_error_message() == "Epic sadface: Username and password do not match any user in this service"
